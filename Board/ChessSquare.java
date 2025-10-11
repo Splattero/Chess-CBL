@@ -11,9 +11,11 @@ public class ChessSquare {
     JButton button;
     String squareID;
     Color color;
+    Position position;
 
-    ChessSquare(String coordinate, Color squareColor) {
-        squareID = coordinate;
+    ChessSquare(int xPos, int yPos, Color squareColor) {
+        position = new Position(xPos, yPos);
+        squareID = position.translateToString();
         color = squareColor;
 
         button = new JButton(squareID);

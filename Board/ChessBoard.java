@@ -9,8 +9,6 @@ public class ChessBoard{
     JPanel chessPanel = new JPanel(new GridLayout(9, 9));
     JPanel screenPanel = new JPanel(new GridBagLayout());
 
-    //JButton[][] chessSquares = new JButton[9][9];
-
     ChessSquare[][] chessSquares = new ChessSquare[8][8];
     ChessSquare[][] headerSquares = new ChessSquare[2][8];
     
@@ -51,18 +49,18 @@ public class ChessBoard{
     //Configures the header squares responsible for letters A to H
     public void configureTopBar() {
         //Add arbitrary square in top right corner
-        chessPanel.add(new ChessSquare(null, ChessSquare.BG_COLOR).button);
+        chessPanel.add(new ChessSquare(-1, -1, ChessSquare.BG_COLOR).button);
 
         //Add row of coordinate squares
         for (int i=0; i<8; i++) {
-            headerSquares[0][i] = new ChessSquare(indexToX(i), ChessSquare.HEADER_COLOR);
+            headerSquares[0][i] = new ChessSquare(i, 0, ChessSquare.HEADER_COLOR);
             chessPanel.add(headerSquares[0][i].button);
         }
     }
 
     //Adds the squares on the side responsible for numbers 1 to 8
     public void addSideSquare(int index) {
-        headerSquares[1][index] = new ChessSquare(indexToY(index), ChessSquare.HEADER_COLOR);
+        headerSquares[1][index] = new ChessSquare(0, index, ChessSquare.HEADER_COLOR);
         chessPanel.add(headerSquares[1][index].button);
     }
 
@@ -76,49 +74,16 @@ public class ChessBoard{
                     addSideSquare(i);
                 }
 
-                String coordinate = indexToX(j) + indexToY(i);
                 Color color = ChessSquare.COLOR_T1;
                 //Condition for half of squares to be of color type 2
                 if ((j+i)%2 == 0) {
                     color = ChessSquare.COLOR_T2;
                 }
 
-                chessSquares[i][j] = new ChessSquare(coordinate, color);
+                chessSquares[i][j] = new ChessSquare(j, i, color);
                 chessPanel.add(chessSquares[i][j].button);
             }
         }
     }
-
-
-    /*
-    public void configureChessPanel() {
-        chessSquares[0][0] = new JButton();
-        chessSquares[0][0].setBackground(Color.LIGHT_GRAY);
-        chessPanel.add(chessSquares[0][0]);
-
-        for (int k = 1; k < 9; k++) {
-            chessSquares[0][k] = new JButton(String.valueOf(Character.toChars(64 + k)));
-            chessPanel.add(chessSquares[0][k]);
-        }
-
-        for (int i = 1; i < 9; i++) {
-            for (int j = 1; j < 8; j++) {
-                if (j == 0) {
-                    chessSquares[i][j] = new JButton(String.valueOf(String.valueOf(i)));
-                    chessPanel.add(chessSquares[i][j]);
-                }
-                chessSquares[i][j] = new JButton();
-
-                if ((i + j - 1) % 2 != 0) {
-                    chessSquares[i][j].setBackground(Color.BLACK);
-                    chessPanel.add(chessSquares[i][j]);
-                } else {
-                    chessSquares[i][j].setBackground(Color.WHITE);
-                    chessPanel.add(chessSquares[i][j]);
-                }
-            }
-        }
-    }
-    */
     
 }
