@@ -12,11 +12,13 @@ public class ChessSquare {
     String squareID;
     Color color;
     Position position;
+    int figureId = -1;
 
-    ChessSquare(int xPos, int yPos, Color squareColor) {
+    ChessSquare(int xPos, int yPos, Color squareColor, int figureID) {
         position = new Position(xPos, yPos);
         squareID = position.translateToString();
         color = squareColor;
+        figureId = figureID;
 
         button = new JButton(squareID);
         button.setBackground(color);

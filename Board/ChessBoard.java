@@ -49,18 +49,18 @@ public class ChessBoard{
     //Configures the header squares responsible for letters A to H
     public void configureTopBar() {
         //Add arbitrary square in top right corner
-        chessPanel.add(new ChessSquare(-1, -1, ChessSquare.BG_COLOR).button);
+        chessPanel.add(new ChessSquare(-1, -1, ChessSquare.BG_COLOR, -1).button);
 
         //Add row of coordinate squares
         for (int i=0; i<8; i++) {
-            headerSquares[0][i] = new ChessSquare(i, 0, ChessSquare.HEADER_COLOR);
+            headerSquares[0][i] = new ChessSquare(i, 0, ChessSquare.HEADER_COLOR, -1);
             chessPanel.add(headerSquares[0][i].button);
         }
     }
 
     //Adds the squares on the side responsible for numbers 1 to 8
     public void addSideSquare(int index) {
-        headerSquares[1][index] = new ChessSquare(0, index, ChessSquare.HEADER_COLOR);
+        headerSquares[1][index] = new ChessSquare(0, index, ChessSquare.HEADER_COLOR, -1);
         chessPanel.add(headerSquares[1][index].button);
     }
 
@@ -76,14 +76,18 @@ public class ChessBoard{
 
                 Color color = ChessSquare.COLOR_T1;
                 //Condition for half of squares to be of color type 2
-                if ((j+i)%2 == 0) {
+                if ((j + i) % 2 == 0) {
                     color = ChessSquare.COLOR_T2;
                 }
 
-                chessSquares[i][j] = new ChessSquare(j, i, color);
+                chessSquares[i][j] = new ChessSquare(j, i, color, -1);
                 chessPanel.add(chessSquares[i][j].button);
             }
         }
+    }
+    
+    public ChessSquare[][] getChessSquares() {
+        return chessSquares;
     }
     
 }
