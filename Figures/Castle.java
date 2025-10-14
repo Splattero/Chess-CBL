@@ -2,13 +2,12 @@ import javax.swing.ImageIcon;
 
 public class Castle extends AbstractFigure {
 
+
     public Castle(Color color, Position position, int figureId) {
         super(color, "Castle", position, figureId, new ImageIcon(
                 color == AbstractFigure.Color.WHITE
-                ? "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\whiteCastle.png" : 
-                        "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\blackCastle.png"));
+                ? "assets\\whiteCastle.png" : 
+                        "assets\\blackCastle.png"));
     }
 
     @Override

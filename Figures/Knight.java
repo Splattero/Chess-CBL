@@ -5,10 +5,8 @@ public class Knight extends AbstractFigure {
     public Knight(Color color, Position position, int figureId) {
         super(color, "Knight", position, figureId, new ImageIcon(
                 color == AbstractFigure.Color.WHITE
-                ? "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\whiteKnight.png" : 
-                        "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\blackKnight.png"));
+                ? "assets\\whiteKnight.png" : 
+                        "assets\\blackKnight.png"));
     }
 
     @Override

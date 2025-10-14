@@ -5,10 +5,8 @@ public class Bishop extends AbstractFigure {
     public Bishop(Color color, Position position, int figureId) {
         super(color, "Bishop", position, figureId, new ImageIcon(
                 color == AbstractFigure.Color.WHITE
-                ? "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\whiteBishop.png" : 
-                        "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\blackbishop.png"));
+                ? "assets\\whiteBishop.png" : 
+                        "assets\\blackbishop.png"));
     }
 
     @Override

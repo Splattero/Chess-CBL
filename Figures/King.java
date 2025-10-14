@@ -5,10 +5,8 @@ public class King extends AbstractFigure {
     public King(Color color, Position position, int figureId) {
         super(color, "King", position, figureId, new ImageIcon(
                 color == AbstractFigure.Color.WHITE
-                ? "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\whiteKing.png" : 
-                        "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\blackKing.png"));
+                ? "assets\\whiteKing.png" : 
+                        "assets\\blackKing.png"));
     }
 
     @Override

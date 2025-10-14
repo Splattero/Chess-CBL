@@ -5,10 +5,8 @@ public class Pawn extends AbstractFigure {
     public Pawn(Color color, Position position, int figureId) {
         super(color, "Pawn", position, figureId, new ImageIcon(
                 color == AbstractFigure.Color.WHITE
-                ? "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\whitePawn.png" : 
-                        "C:\\Users\\20254227\\OneDrive - TU Eindhoven\\Documents\\GitHub\\Chess-CBL"
-                        + "\\assets\\blackPawn.png"));
+                ? "assets\\whitePawn.png" : 
+                        "assets\\blackPawn.png"));
     }
 
     @Override
