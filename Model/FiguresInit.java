@@ -1,0 +1,138 @@
+package Model;
+import Model.Figures.*;
+
+import java.awt.Image;
+import java.io.File;
+
+import javax.swing.ImageIcon;
+
+public class FiguresInit {
+    
+    private AbstractFigure[][] figures = new AbstractFigure[8][8];
+    private static final Class[] FIGUREORDER = {
+        Castle.class, Knight.class, Bishop.class, Queen.class,
+        King.class, Bishop.class, Knight.class, Castle.class
+    };
+
+    public FiguresInit() {
+        initPieces();
+    }
+
+    public AbstractFigure getPiece(Position pos) {
+        return figures[pos.getY()][pos.getX()];
+    }
+
+    public AbstractFigure[][] getBoard() {
+        return figures;
+    }
+
+    public void movePiece(Position current, Position target) {
+        AbstractFigure fig = figures[current.getY()][target.getX()];
+        figures[current.getY()][target.getX()] = null;
+        figures[target.getY()][target.getX()] = fig;
+        fig.setPosition(target);
+    }
+
+    public void initPieces() {
+        for (int i = 0; i < 8; i++) {
+            Class pieceClass = FIGUREORDER[i];
+            try {
+                AbstractFigure figure = (AbstractFigure) pieceClass.getConstructor(
+                        AbstractFigure.Color.class, Position.class, ImageIcon.class).newInstance(
+                                AbstractFigure.Color.WHITE,
+                                new Position(i, 0),
+                                loadIcon(getIconName(pieceClass, AbstractFigure.Color.WHITE)));
+                figures[0][i] = figure;
+            } catch (Exception e) {
+                continue;
+            }
+        }
+
+        
+        for (int i = 0; i < 8; i++) {
+            figures[1][i] = new Pawn(
+                    AbstractFigure.Color.WHITE,
+                    new Position(i, 1),
+                    loadIcon("whitepawn.png"));
+        }
+
+        for (int i = 0; i < 8; i++) {
+            figures[6][i] = new Pawn( 
+                    AbstractFigure.Color.BLACK,
+                    new Position(i, 6),
+                    loadIcon("blackpawn.png"));
+        }
+
+        for (int i = 0; i < 8; i++) {
+            Class pieceClass = FIGUREORDER[i];
+            try {
+                AbstractFigure figure = (AbstractFigure) pieceClass.getConstructor(
+                        AbstractFigure.Color.class, Position.class,ImageIcon.class).newInstance(
+                                AbstractFigure.Color.BLACK,
+                                new Position(i, 7),
+                                loadIcon(getIconName(pieceClass, AbstractFigure.Color.BLACK)));
+                figures[7][i] = figure;
+            } catch (Exception e) {
+                continue;
+            }
+        }
+    }
+
+    private String getIconName(Class c, AbstractFigure.Color color) {
+        if (color == AbstractFigure.Color.WHITE) {
+            if (c == Castle.class) {
+                return "whiteCastle.png";
+            }
+            if (c == Knight.class) {
+                return "whiteKnight.png";
+            }
+            if (c == Bishop.class) {
+                return "whiteBishop.png";
+            }
+            if (c == Queen.class) {
+                return "whiteQueen.png";
+            }
+            if (c == King.class) {
+                return "whiteKing.png";
+            }
+        } else {
+            if (c == Castle.class) {
+                return "blackCastle.png";
+            }
+            if (c == Knight.class) {
+                return "blackKnight.png";
+            }
+            if (c == Bishop.class) {
+                return "blackbishop.png";
+            }
+            if (c == Queen.class) {
+                return "blackQueen.png";
+            }
+            if (c == King.class) {
+                return "blackKing.png";
+            }
+        }
+        return "";
+    }
+
+    public ImageIcon loadIcon(String name) {
+        String basePath = System.getProperty("user.dir") +
+                File.separator + "assets" + File.separator + name;
+        return resizeIcon(new ImageIcon(basePath));
+    }
+
+    private static ImageIcon resizeIcon(ImageIcon originalIcon) {
+        if (originalIcon == null) {
+            return null;
+        }
+
+        Image originalImage = originalIcon.getImage();
+        Image scaledImage = originalImage.getScaledInstance(
+                50,
+                50,
+                Image.SCALE_SMOOTH);
+
+        return new ImageIcon(scaledImage);
+    }
+    
+}

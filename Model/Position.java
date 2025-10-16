@@ -1,26 +1,27 @@
+package Model;
 public class Position {
     private int xIndex;
     private int yIndex;
 
-    Position(int x, int y) {
+    public Position(int x, int y) {
         this.setPos(x, y);
     }
     
-    void setPos(int x, int y) {
+    public void setPos(int x, int y) {
         xIndex = x;
         yIndex = y;
     }
 
-    int getX() {
+    public int getX() {
         return xIndex;
     }
 
-    int getY() {
+    public int getY() {
         return yIndex;
     }
 
-    String translateToString() {
-        String xCoord = String.valueOf((char)(xIndex+65));
+    public String translateToString() {
+        String xCoord = String.valueOf((char) (xIndex + 65));
         String yCoord = String.valueOf(yIndex + 1);
         return xCoord + yCoord;
     }
