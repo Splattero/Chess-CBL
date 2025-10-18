@@ -27,8 +27,8 @@ public class FiguresInit {
     }
 
     public void movePiece(Position current, Position target) {
-        AbstractFigure fig = figures[current.getY()][target.getX()];
-        figures[current.getY()][target.getX()] = null;
+        AbstractFigure fig = figures[current.getY()][current.getX()];
+        figures[current.getY()][current.getX()] = null;
         figures[target.getY()][target.getX()] = fig;
         fig.setPosition(target);
     }
