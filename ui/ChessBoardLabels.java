@@ -9,9 +9,7 @@ public class ChessBoardLabels extends JPanel {
     public ChessBoardLabels(ChessBoardPanel board) {
         
         setLayout(new BorderLayout());
-
         JPanel top = new JPanel(new GridLayout(1, 9));
-        top.add(new JLabel(""));
         for (int i = 65; i <= 72; i++) {
             top.add(new JLabel(String.valueOf((char) i), SwingConstants.CENTER));
         }

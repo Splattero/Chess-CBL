@@ -40,6 +40,7 @@ public class Bishop extends AbstractFigure {
             return false;
         }
 
+        // Checking path for obstacles (If found returns false)
         while (nextX != xTarget && nextY != yTarget) {
             if (figure[nextY][nextX] != null) {
                 return false;
