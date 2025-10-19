@@ -82,7 +82,6 @@ public class Queen extends AbstractFigure {
             }
             // Occupied by friendly
             else {
-                System.out.println("Occupied by friendly");
                 return false;
             }
         }
