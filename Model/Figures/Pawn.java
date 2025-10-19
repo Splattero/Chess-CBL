@@ -4,76 +4,46 @@ import javax.swing.ImageIcon;
 
 import Model.Position;
 
+
 public class Pawn extends AbstractFigure {
+
+    // True on first move. Required to modify pawn behaviour and allow double move at the beginning.
+    boolean firstMove = true;
 
     public Pawn(Color color, Position position, ImageIcon icon) {
         super(color, "Pawn", position, icon);
     }
-    
+
     @Override
     public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
-        int direction = (color == Color.WHITE) ? 1 : -1;
+
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();
-        return xMove == 0 && yMove == direction && figures[target.getY()][target.getX()] == null;
+
+        // Determining direction in accordance to team (Pawns only allowed to move in one direction)
+        int direction = (color == AbstractFigure.Color.WHITE) ? 1 : -1;
+        
+        // Checking if target cell is occupied. Used later to determine case
+        boolean occupied = (figures[target.getY()][target.getX()] != null);
+
+        // Case 1: Move forward 2 steps (only allowed on first move)
+        if (yMove == direction*2 && firstMove && xMove == 0 && !occupied && figures[position.getY() + direction][position.getX()] == null)  {
+            firstMove = false;
+            return true;
+        }
+        else if (yMove == direction) {
+            // Case 2: Move forward one step
+            if (xMove == 0 && !occupied) {
+                firstMove = false;
+                return true;
+            }
+            // Case 3: Move diagonally in presence of enemy figure
+            else if ((Math.abs(xMove) == 1) && occupied && figures[target.getY()][target.getX()].color != color) {
+                firstMove = false;
+                return true;
+            }
+            return false;
+        }
+        return false;
     }
-
-    // @Override
-    // public void figureRemoval(ChessSquare[][] chessSquares, Position target) {
-    //     chessSquares[position.getX()][position.getY()].figureId = -1;
-    //     chessSquares[target.getX()][target.getY()].figureId = this.figureId;
-    // }
-
-    // @Override
-    // public boolean isMoveValid(ChessSquare[][] chessSquares, Position target) {
-
-    //     //Current position
-    //     int xCurrent = position.getX();
-    //     int yCurrent = position.getY();
-
-    //     //Target position
-    //     int xTarget = target.getX();
-    //     int yTarget = target.getY();
-
-    //     //Movement step depending on the target's position
-    //     int xDirection = (xTarget > xCurrent) ? 1 : -1;
-    //     int yDirection = (yTarget > yCurrent) ? 1 : -1;
-
-    //     //Position of the next square to be checked
-    //     int nextX = xCurrent + xDirection;
-    //     int nextY = yCurrent + yDirection;
-
-    //     //Check if the move is diagonal
-    //     if (Math.abs(yTarget - yCurrent) != Math.abs(xTarget - xCurrent)) {
-    //         return false;
-    //     }
-
-    //     while (nextX != xTarget || nextY != yTarget) {
-
-    //         if (chessSquares[nextX][nextY].figureId == -1) {
-    //             return false;
-    //         }
-
-    //         nextX += xDirection;
-    //         nextY += yDirection;
-    //     }
-
-    //     // Check if the target square has figure and if it has, is the figure of the enemy's color
-
-    //     // if (chessSquares[xTarget][yTarget].figureId != -1
-    //     //     && chessSquares[xTarget][yTarget].) {
-    //     //     return false;
-    //     // }
-
-    //     return true;
-
-    // }
-    
-    // @Override
-    // public void figureMovement(ChessSquare[][] chessSquares, Position target) {
-    //     if (isMoveValid(chessSquares, target)) {
-    //         chessSquares[position.getX()][position.getY()].figureId = -1;
-    //         position.setPos(target.getX(), target.getY());
-    //     }
-    // }
 }

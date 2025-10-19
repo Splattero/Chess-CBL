@@ -6,13 +6,20 @@ import java.io.File;
 
 import javax.swing.ImageIcon;
 
+/**
+ * 
+ */
 public class FiguresInit {
-    
+
+    // Array of all figures (Array index linked to position of the figure on the grid)
     private AbstractFigure[][] figures = new AbstractFigure[8][8];
+
+    // Array of classes used to specify order needed for initialization of figures on chess board
     private static final Class[] FIGUREORDER = {
         Castle.class, Knight.class, Bishop.class, Queen.class,
         King.class, Bishop.class, Knight.class, Castle.class
     };
+
 
     public FiguresInit() {
         initPieces();
@@ -26,17 +33,32 @@ public class FiguresInit {
         return figures;
     }
 
+
+    /**
+     * @param current position of figure to be moved
+     * @param target position of where to move it
+     * 
+     * Method to move a figure from one square to another
+     * Sets the position of the figure as the target position
+     */
     public void movePiece(Position current, Position target) {
-        AbstractFigure fig = figures[current.getY()][target.getX()];
-        figures[current.getY()][target.getX()] = null;
+        AbstractFigure fig = figures[current.getY()][current.getX()];
+        figures[current.getY()][current.getX()] = null;
         figures[target.getY()][target.getX()] = fig;
         fig.setPosition(target);
     }
 
+
+
+    /**
+     * Method responsible for populating figures array with figure objects.
+     * Called upon construction of FiguresInit object.
+     */
     public void initPieces() {
         for (int i = 0; i < 8; i++) {
             Class pieceClass = FIGUREORDER[i];
             try {
+                //Creates objects in order specified in FIGUREORDER class array.
                 AbstractFigure figure = (AbstractFigure) pieceClass.getConstructor(
                         AbstractFigure.Color.class, Position.class, ImageIcon.class).newInstance(
                                 AbstractFigure.Color.WHITE,
