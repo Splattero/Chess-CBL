@@ -8,40 +8,42 @@ import Model.Position;
 public class Pawn extends AbstractFigure {
 
     // True on first move. Required to modify pawn behaviour and allow double move at the beginning.
-    Boolean firstMove = true;
+    boolean firstMove = true;
 
     public Pawn(Color color, Position position, ImageIcon icon) {
         super(color, "Pawn", position, icon);
     }
-    
+
     @Override
     public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
-        // Determines allowed distance based on firstMove value
-        int distance = (firstMove) ? 2: 1;
 
-        // Pawns only able to move in one direction, hence determining positive / negative (up or down)
-        int direction = (color == Color.WHITE) ? distance : -distance;
-
-        // Difference between current and target position
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();
 
-        // Checks whether the change in Y axis is valid (allowing for double or single intial move)
-        Boolean yMoveValid = (yMove == direction || yMove == direction*0.5);
+        // Determining direction in accordance to team (Pawns only allowed to move in one direction)
+        int direction = (color == AbstractFigure.Color.WHITE) ? 1 : -1;
+        
+        // Checking if target cell is occupied. Used later to determine case
+        boolean occupied = (figures[target.getY()][target.getX()] != null);
 
-        // Case when moving forward and target cell not occupied
-        if (xMove == 0 && yMoveValid && figures[target.getY()][target.getX()] == null) {
+        // Case 1: Move forward 2 steps (only allowed on first move)
+        if (yMove == direction*2 && firstMove && xMove == 0 && !occupied && figures[position.getY() + direction][position.getX()] == null)  {
             firstMove = false;
             return true;
-        } else if (Math.abs(xMove) == 1 && yMoveValid && figures[target.getY()][target.getX()] != null) { 
-            // If target cell occupied by other team figure then return true (will delete said figure and perform move)
-            if (figures[target.getY()][target.getX()].color != color) {
+        }
+        else if (yMove == direction) {
+            // Case 2: Move forward one step
+            if (xMove == 0 && !occupied) {
+                firstMove = false;
                 return true;
-            } else {
-                return false;
             }
-        } else {
+            // Case 3: Move diagonally in presence of enemy figure
+            else if ((Math.abs(xMove) == 1) && occupied && figures[target.getY()][target.getX()].color != color) {
+                firstMove = false;
+                return true;
+            }
             return false;
         }
+        return false;
     }
 }
