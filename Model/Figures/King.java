@@ -3,6 +3,7 @@ package Model.Figures;
 import javax.swing.ImageIcon;
 
 import Model.Position;
+import Game.Player;
 
 public class King extends AbstractFigure {
 
@@ -11,7 +12,7 @@ public class King extends AbstractFigure {
     }
     
     @Override
-    public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figures, Player playerInTurn) {
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();
 
@@ -20,9 +21,15 @@ public class King extends AbstractFigure {
             boolean occupied = (figures[target.getY()][target.getX()] != null);
             if (occupied) {
                 // Return valid move if occupied by enemy, else occupied by friendly and not valid
-                return (figures[target.getY()][target.getX()].color != color) ? true : false; 
+                if (figures[target.getY()][target.getX()].color != color) {
+                    changePlayer(playerInTurn);
+                    return true;
+                } else {
+                    return false;
+                }
             }
             else {
+                changePlayer(playerInTurn);
                 return true;
             }
         }

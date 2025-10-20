@@ -3,6 +3,7 @@ package Model.Figures;
 import javax.swing.ImageIcon;
 
 import Model.Position;
+import Game.Player;
 
 public class Castle extends AbstractFigure {
 
@@ -12,7 +13,7 @@ public class Castle extends AbstractFigure {
     }
     
     @Override
-    public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figures, Player playerInTurn) {
 
         int xCurrent = position.getX();
         int yCurrent = position.getY();
@@ -66,6 +67,7 @@ public class Castle extends AbstractFigure {
         } else {
             return false;
         }
+        changePlayer(playerInTurn);
         return true;
         
 

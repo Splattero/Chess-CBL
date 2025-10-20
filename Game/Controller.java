@@ -9,6 +9,7 @@ public class Controller {
     private FiguresInit figures;
     private ChessBoardPanel boardButtons;
     private Position selected;
+    public Player playerInTurn = new Player(Player.Color.WHITE);
 
     public Controller(FiguresInit model) {
         this.figures = model;
@@ -29,8 +30,11 @@ public class Controller {
             }
         } else {
             AbstractFigure moving = figures.getPiece(selected);
-            if (moving != null && moving.isMoveValid(clickedPos, figures.getBoard())) {
-                figures.movePiece(selected, clickedPos);
+            if (String.valueOf(moving.getColor()).equals(String.valueOf(playerInTurn.color))) {
+                if (moving != null
+                    && moving.isMoveValid(clickedPos, figures.getBoard(), playerInTurn)) {
+                    figures.movePiece(selected, clickedPos);
+                }
             }
             selected = null;
             refreshBoardIcons();

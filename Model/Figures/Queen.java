@@ -2,6 +2,7 @@ package Model.Figures;
 
 import javax.swing.ImageIcon;
 import Model.Position;
+import Game.Player;
 
 public class Queen extends AbstractFigure {
 
@@ -10,7 +11,7 @@ public class Queen extends AbstractFigure {
     }
     
     @Override
-    public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figures, Player playerInTurn) {
         System.out.println("Checking if move valid");
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();
@@ -49,6 +50,7 @@ public class Queen extends AbstractFigure {
                     }
 
                     // If no obstacles found return true (move is valid)
+                    changePlayer(playerInTurn);
                     return true;
                 }
 
@@ -63,6 +65,7 @@ public class Queen extends AbstractFigure {
                     }
 
                     // If not found return true
+                    changePlayer(playerInTurn);
                     return true;
                 }
 
@@ -77,6 +80,7 @@ public class Queen extends AbstractFigure {
                     }
 
                     // If no obstacles return true
+                    changePlayer(playerInTurn);
                     return true;
                 }
             }

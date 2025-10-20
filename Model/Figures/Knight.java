@@ -3,6 +3,7 @@ package Model.Figures;
 import javax.swing.ImageIcon;
 
 import Model.Position;
+import Game.Player;
 
 public class Knight extends AbstractFigure {
 
@@ -11,7 +12,7 @@ public class Knight extends AbstractFigure {
     }
     
     @Override
-    public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figures, Player playerInTurn) {
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();
         boolean occupied = (figures[target.getY()][target.getX()] != null);
@@ -21,6 +22,7 @@ public class Knight extends AbstractFigure {
 
             // Checks for L shape move
             if (Math.abs(xMove) + Math.abs(yMove) == 3) {
+                changePlayer(playerInTurn);
                 return true;
             }
         }
