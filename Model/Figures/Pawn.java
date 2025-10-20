@@ -34,21 +34,18 @@ public class Pawn extends AbstractFigure {
         if (yMove == direction * 2 && firstMove
                 && xMove == 0 && !occupied
                 && figures[position.getY() + direction][position.getX()] == null) {
-            changePlayer(playerInTurn);
             firstMove = false;
             return true;
         } else if (yMove == direction) {
             // Case 2: Move forward one step
             if (xMove == 0 && !occupied) {
                 firstMove = false;
-                changePlayer(playerInTurn);
                 return true;
             }
             // Case 3: Move diagonally in presence of enemy figure
             else if ((Math.abs(xMove) == 1)
                     && occupied && figures[target.getY()][target.getX()].color != color) {
                 firstMove = false;
-                changePlayer(playerInTurn);
                 return true;
             }
             return false;

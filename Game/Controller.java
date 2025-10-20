@@ -33,6 +33,7 @@ public class Controller {
             if (String.valueOf(moving.getColor()).equals(String.valueOf(playerInTurn.color))) {
                 if (moving != null
                     && moving.isMoveValid(clickedPos, figures.getBoard(), playerInTurn)) {
+                    changePlayer(playerInTurn);
                     figures.movePiece(selected, clickedPos);
                 }
             }
@@ -51,6 +52,14 @@ public class Controller {
                     boardButtons.clearIcon(j, i);
                 }
             }
+        }
+    }
+
+    protected void changePlayer(Player playerInTurn) {
+        if (String.valueOf(playerInTurn.color).equals("WHITE")) {
+            playerInTurn.setPlayerColor(Player.Color.BLACK);
+        } else {
+            playerInTurn.setPlayerColor(Player.Color.WHITE);
         }
     }
 }

@@ -67,9 +67,6 @@ public class Castle extends AbstractFigure {
         } else {
             return false;
         }
-        changePlayer(playerInTurn);
         return true;
-        
-
     }
 }

@@ -50,7 +50,6 @@ public class Queen extends AbstractFigure {
                     }
 
                     // If no obstacles found return true (move is valid)
-                    changePlayer(playerInTurn);
                     return true;
                 }
 
@@ -65,7 +64,6 @@ public class Queen extends AbstractFigure {
                     }
 
                     // If not found return true
-                    changePlayer(playerInTurn);
                     return true;
                 }
 
@@ -80,7 +78,6 @@ public class Queen extends AbstractFigure {
                     }
 
                     // If no obstacles return true
-                    changePlayer(playerInTurn);
                     return true;
                 }
             }
