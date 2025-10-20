@@ -22,14 +22,12 @@ public class King extends AbstractFigure {
             if (occupied) {
                 // Return valid move if occupied by enemy, else occupied by friendly and not valid
                 if (figures[target.getY()][target.getX()].color != color) {
-                    changePlayer(playerInTurn);
                     return true;
                 } else {
                     return false;
                 }
             }
             else {
-                changePlayer(playerInTurn);
                 return true;
             }
         }

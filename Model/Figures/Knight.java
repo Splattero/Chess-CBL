@@ -22,7 +22,6 @@ public class Knight extends AbstractFigure {
 
             // Checks for L shape move
             if (Math.abs(xMove) + Math.abs(yMove) == 3) {
-                changePlayer(playerInTurn);
                 return true;
             }
         }

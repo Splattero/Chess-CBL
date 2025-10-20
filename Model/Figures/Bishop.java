@@ -49,9 +49,6 @@ public class Bishop extends AbstractFigure {
             nextX += xDirection;
             nextY += yDirection;
         }
-        changePlayer(playerInTurn);
         return true;
-        
-
     }
 }
