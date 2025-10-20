@@ -1,30 +1,38 @@
 package ui;
 
-import java.awt.Color;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.Font;
 import java.io.File;
 
-import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JPanel;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
 
 import Game.Controller;
 import Model.FiguresInit;
-import ui.ChessBoardPanel;
-import ui.ChessFrame;
-import Model.FiguresInit;
 
 public class EntryScreen extends JFrame{
-    JPanel panel = new JPanel();
-    JButton btn = new JButton("New Game");
-
     public EntryScreen() {
-
         String basePath = System.getProperty("user.dir") +
                 File.separator + "assets" + File.separator + "bg.png";
+        BackgroundPanel panel = new BackgroundPanel(basePath);
+        JLabel label = new JLabel("New Game");
+        Font font = new Font("Arial", Font.BOLD, 70);
+        label.setFont(font);
+        JButton btn = new JButton();
+        btn.add(label);
+
         setSize(800, 800);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+        panel.setLayout(new BorderLayout());
+
+        btn.setPreferredSize(new Dimension(40, 100));
         btn.addActionListener(e -> newGameClicked());
-        panel.add(btn);
+
+        panel.add(btn, BorderLayout.SOUTH);
         add(panel);
         setVisible(true);
     }
