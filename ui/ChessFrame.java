@@ -1,8 +1,11 @@
 package ui;
 
+import java.awt.BorderLayout;
+
 import javax.swing.*;
 
 import Game.Controller;
+import Model.FiguresInit;
 
 public class ChessFrame extends JFrame {
 
@@ -10,8 +13,25 @@ public class ChessFrame extends JFrame {
 
         setSize(800, 800);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        add(new ChessBoardLabels(board));
-        setVisible(true);
+        setLayout(new BorderLayout());
 
+        JPanel newGamePanel = new JPanel();
+        JButton btn = new JButton("New Game");
+        btn.addActionListener(e -> newGameClicked());
+        newGamePanel.add(btn);
+
+        add(newGamePanel, BorderLayout.NORTH);
+        add(new ChessBoardLabels(board), BorderLayout.CENTER);
+
+        setVisible(true);
+    }
+
+    private void newGameClicked() {
+        this.dispose();
+        FiguresInit figures = new FiguresInit();
+        Controller controller = new Controller(figures);
+        ChessBoardPanel boardButtons = new ChessBoardPanel(controller);
+        controller.setBoard(boardButtons);
+        new ChessFrame(controller, boardButtons);
     }
 }
