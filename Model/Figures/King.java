@@ -3,7 +3,6 @@ package Model.Figures;
 import javax.swing.ImageIcon;
 
 import Model.Position;
-import Game.Player;
 
 public class King extends AbstractFigure {
 
@@ -12,7 +11,7 @@ public class King extends AbstractFigure {
     }
     
     @Override
-    public boolean isMoveValid(Position target, AbstractFigure[][] figures, Player playerInTurn) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();
 
@@ -33,5 +32,76 @@ public class King extends AbstractFigure {
         }
 
         return false;
+    }
+
+    // Function to get all potential moves the king can make around his current position (used for checkmate method)
+    public Position getPotentialMove(int order) {
+        switch (order) {
+            case 0: return position;
+            case 1: return new Position(position.getX(), position.getY() - 1);
+            case 2: return new Position(position.getX(), position.getY() + 1);
+            case 3: return new Position(position.getX() + 1, position.getY());
+            case 4: return new Position(position.getX() - 1, position.getY());
+            case 5: return new Position(position.getX() + 1, position.getY() + 1);
+            case 6: return new Position(position.getX() - 1, position.getY() -1);
+            case 7: return new Position(position.getX() + 1, position.getY() - 1);
+            case 8: return new Position(position.getX() - 1, position.getY() + 1);
+            default: return null;
+        }
+    }
+
+    public boolean checkmate(AbstractFigure[][] figures, int recursiveOrder) {
+        // If already checked all possibilities and still not safe (recursiveOrder > 8) then will return a chain of trues
+        if (recursiveOrder > 8) {
+            return true;
+        } else {
+            // Simulating situation where king moves to another position.
+            System.out.println("Order: " + recursiveOrder);
+            Position simulatedPos = getPotentialMove(recursiveOrder);
+            // Checking if chosen position exists on the board.
+            boolean positionExists = !(simulatedPos.getX() < 0 || simulatedPos.getX() > 7 || simulatedPos.getY() < 0 || simulatedPos.getY() > 7);
+
+            // If king can make chosen move then continue
+            if (positionExists && (isMoveValid(simulatedPos, figures) || simulatedPos == position)) {
+
+                // Iterating through all figures to see if any are able to move on the king
+                for (int i = 0; i < figures.length; i++) {
+                    for (int j = 0; j < figures.length; j++) {
+
+                        // If so (king in danger) then recursively call function with new king position (potential move)
+                        System.out.println("Simulated Position: (" + simulatedPos.getX() + "," + simulatedPos.getY() + ")");
+                        System.out.println("I: " + i + "   J: " + j);
+                        if (figures[i][j] != null && figures[i][j].isMoveValid(simulatedPos, figures)) {
+                            return checkmate(figures, recursiveOrder + 1);
+                        }
+                    }
+                }
+            } else {
+                // If potential move not possible move on to next possible move
+                return checkmate(figures, recursiveOrder + 1);
+            }
+        }
+
+        // If no figures can move on king then he is safe (no checkmate)
+        return false;
+    }
+
+    public static final Position find(AbstractFigure[][] figures, AbstractFigure.Color teamColor) {
+        Position kingPos = null;
+
+        for (int i = 0; i < figures.length; i++) {
+            for (int j = 0; j < figures.length; j++) {
+                // Check if there is a figure on the given position (necessary to avoid null pointer exception)
+                if (figures[i][j] != null) {
+                    // Check if figure is king of given color. If so sets kingPos to position and breaks loop
+                    if (figures[i][j].getClass() == King.class && figures[i][j].color == teamColor) {
+                        kingPos = new Position(i, j);
+                        break;
+                    }
+                }
+            }
+        }
+
+        return kingPos;
     }
 }

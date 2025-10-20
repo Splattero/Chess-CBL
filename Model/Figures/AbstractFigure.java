@@ -52,13 +52,5 @@ public abstract class AbstractFigure {
         this.position = newPos;
     }
     
-    public abstract boolean isMoveValid(Position target, AbstractFigure[][] board, Player playerInTurn);
-
-    protected void changePlayer(Player playerInTurn) {
-        if (String.valueOf(playerInTurn.color).equals("WHITE")) {
-            playerInTurn.setPlayerColor(Player.Color.BLACK);
-        } else {
-            playerInTurn.setPlayerColor(Player.Color.WHITE);
-        }
-    }
+    public abstract boolean isMoveValid(Position target, AbstractFigure[][] board);
 }

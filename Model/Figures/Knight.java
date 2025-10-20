@@ -3,7 +3,6 @@ package Model.Figures;
 import javax.swing.ImageIcon;
 
 import Model.Position;
-import Game.Player;
 
 public class Knight extends AbstractFigure {
 
@@ -12,7 +11,7 @@ public class Knight extends AbstractFigure {
     }
     
     @Override
-    public boolean isMoveValid(Position target, AbstractFigure[][] figures, Player playerInTurn) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();
         boolean occupied = (figures[target.getY()][target.getX()] != null);

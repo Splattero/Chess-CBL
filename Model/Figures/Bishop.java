@@ -2,7 +2,6 @@ package Model.Figures;
 
 import javax.swing.ImageIcon;
 import Model.Position;
-import Game.Player;
 
 public class Bishop extends AbstractFigure {
 
@@ -11,7 +10,7 @@ public class Bishop extends AbstractFigure {
     }
 
     @Override
-    public boolean isMoveValid (Position target, AbstractFigure[][] figure, Player playerInTurn) {
+    public boolean isMoveValid (Position target, AbstractFigure[][] figure) {
 
         //Current position
         int xCurrent = position.getX();
