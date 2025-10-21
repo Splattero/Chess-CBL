@@ -1,7 +1,7 @@
 package Model.Figures;
 
 import javax.swing.ImageIcon;
-
+import Model.FiguresInit;
 import Model.Position;
 
 public class King extends AbstractFigure {
@@ -58,21 +58,37 @@ public class King extends AbstractFigure {
             // Simulating situation where king moves to another position.
             System.out.println("Order: " + recursiveOrder);
             Position simulatedPos = getPotentialMove(recursiveOrder);
+
             // Checking if chosen position exists on the board.
             boolean positionExists = !(simulatedPos.getX() < 0 || simulatedPos.getX() > 7 || simulatedPos.getY() < 0 || simulatedPos.getY() > 7);
 
             // If king can make chosen move then continue
             if (positionExists && (isMoveValid(simulatedPos, figures) || simulatedPos == position)) {
 
+                System.out.println("Simulated Position: (" + simulatedPos.getY() + "," + simulatedPos.getX() + ")");
+
+                // Deep clones the board to not modify the actual game board while trying simulated positions
+                AbstractFigure[][] copy = FiguresInit.cloneBoard(figures);
+
+                // Deletes king from current position and assigns to simulated one (on copy of board)
+                AbstractFigure kingTemp = copy[position.getY()][position.getX()];
+                copy[position.getY()][position.getX()] = null;
+                copy[simulatedPos.getY()][simulatedPos.getX()] = kingTemp;
+                kingTemp.setPosition(simulatedPos);
+
+                if (copy[simulatedPos.getY()][simulatedPos.getX()].color == null) {
+                    System.out.println("KING NOT COPIED");
+                }
+
                 // Iterating through all figures to see if any are able to move on the king
-                for (int i = 0; i < figures.length; i++) {
-                    for (int j = 0; j < figures.length; j++) {
+                for (int i = 0; i < copy.length; i++) {
+                    for (int j = 0; j < copy.length; j++) {
+
+                        System.out.println("I: " + i + "   J: " + j);
 
                         // If so (king in danger) then recursively call function with new king position (potential move)
-                        System.out.println("Simulated Position: (" + simulatedPos.getX() + "," + simulatedPos.getY() + ")");
-                        System.out.println("I: " + i + "   J: " + j);
-                        if (figures[i][j] != null && figures[i][j].isMoveValid(simulatedPos, figures)) {
-                            return checkmate(figures, recursiveOrder + 1);
+                        if (copy[i][j] != null && copy[i][j].isMoveValid(simulatedPos, copy)) {
+                            return checkmate(copy, recursiveOrder + 1);
                         }
                     }
                 }

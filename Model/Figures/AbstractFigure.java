@@ -1,7 +1,6 @@
 package Model.Figures;
 import javax.swing.ImageIcon;
 import Model.Position;
-import Game.Player;
 
 /**
  * Superclass for base properties inherited by every figure class
@@ -48,9 +47,15 @@ public abstract class AbstractFigure {
     }
     
 
+    public String getType() {
+        return type;
+    }
+
+
     public void setPosition(Position newPos) {
         this.position = newPos;
     }
-    
+
+
     public abstract boolean isMoveValid(Position target, AbstractFigure[][] board);
 }

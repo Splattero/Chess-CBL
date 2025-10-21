@@ -157,4 +157,42 @@ public class FiguresInit {
         return new ImageIcon(scaledImage);
     }
     
+    public final static AbstractFigure[][] cloneBoard(AbstractFigure[][] original) {
+        // Initializing copy array
+        AbstractFigure boardCopy[][] = new AbstractFigure[original.length][original[0].length];
+
+        for (int i = 0; i < original.length; i++) {
+            for (int j = 0; j < original[i].length; j++) {
+
+                // Getting object from board
+                AbstractFigure chosen = original[i][j];
+
+                if (chosen != null) {
+                    // Getting class of object (Pawn, King, etc) for constructor
+                    Class figClass = chosen.getClass();
+
+                    // Making deserialized copy of object
+                    try {
+                        AbstractFigure figCopy = 
+                        (AbstractFigure) figClass.getConstructor
+                        (AbstractFigure.Color.class, Position.class, ImageIcon.class).newInstance(
+                            chosen.getColor(),
+                            new Position(chosen.getPosition().getY(), chosen.getPosition().getX()),
+                            chosen.getIcon()
+                        );
+
+                        
+                        // Putting copy of object into appropriate position in copy of board array
+                        boardCopy[i][j] = figCopy;
+                    } catch (Exception e) {
+                        // In case of exception continue
+                        continue;
+                    }
+                }
+            }
+        }
+
+        // Returning copy of the board array
+        return boardCopy;
+    }
 }

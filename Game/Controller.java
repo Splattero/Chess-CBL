@@ -3,6 +3,8 @@ package Game;
 import Model.*;
 import Model.Figures.AbstractFigure;
 import ui.ChessBoardPanel;
+import ui.EntryScreen;
+import ui.GameOver;
 import Model.Figures.King;
 
 public class Controller {
@@ -38,10 +40,10 @@ public class Controller {
                     figures.movePiece(selected, clickedPos);
 
                     Position whiteKingPos = King.find(figures.getBoard(), AbstractFigure.Color.WHITE);
-                    System.out.println("WHITE KING POSITION: (" + whiteKingPos.getX() + "," + whiteKingPos.getY() + ")");
                     King whiteKing = (King)figures.getBoard()[whiteKingPos.getX()][whiteKingPos.getY()];
                     if (whiteKing.checkmate(figures.getBoard(), 0)) {
                         System.out.println("CHECKMATE WHITE");
+                        
                     }
 
                     Position blackKingPos = King.find(figures.getBoard(), AbstractFigure.Color.BLACK);
