@@ -177,7 +177,7 @@ public class FiguresInit {
                         (AbstractFigure) figClass.getConstructor
                         (AbstractFigure.Color.class, Position.class, ImageIcon.class).newInstance(
                             chosen.getColor(),
-                            new Position(chosen.getPosition().getY(), chosen.getPosition().getX()),
+                            new Position(chosen.getPosition().getX(), chosen.getPosition().getY()),
                             chosen.getIcon()
                         );
 

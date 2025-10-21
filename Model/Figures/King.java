@@ -76,9 +76,8 @@ public class King extends AbstractFigure {
                 copy[simulatedPos.getY()][simulatedPos.getX()] = kingTemp;
                 kingTemp.setPosition(simulatedPos);
 
-                if (copy[simulatedPos.getY()][simulatedPos.getX()].color == null) {
-                    System.out.println("KING NOT COPIED");
-                }
+                // FOR DEBUGGING
+                printArray(copy);
 
                 // Iterating through all figures to see if any are able to move on the king
                 for (int i = 0; i < copy.length; i++) {
@@ -100,6 +99,17 @@ public class King extends AbstractFigure {
 
         // If no figures can move on king then he is safe (no checkmate)
         return false;
+    }
+
+    private void printArray(AbstractFigure[][] board) {
+        System.out.println("");
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                char present = (board[i][j] != null) ? '1' : ' ';
+                System.out.print("[" + present + "]  ");
+            }
+            System.out.println("");
+        }
     }
 
     public static final Position find(AbstractFigure[][] figures, AbstractFigure.Color teamColor) {
