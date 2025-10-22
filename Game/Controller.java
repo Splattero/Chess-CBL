@@ -3,8 +3,6 @@ package Game;
 import Model.*;
 import Model.Figures.AbstractFigure;
 import ui.ChessBoardPanel;
-import ui.EntryScreen;
-import ui.GameOver;
 import Model.Figures.King;
 
 public class Controller {
@@ -39,17 +37,29 @@ public class Controller {
                     changePlayer(playerInTurn);
                     figures.movePiece(selected, clickedPos);
 
+                    // Looking for white checkmate
                     Position whiteKingPos = King.find(figures.getBoard(), AbstractFigure.Color.WHITE);
-                    King whiteKing = (King)figures.getBoard()[whiteKingPos.getX()][whiteKingPos.getY()];
-                    if (whiteKing.checkmate(figures.getBoard(), 0)) {
-                        System.out.println("CHECKMATE WHITE");
-                        
+                    if (whiteKingPos == null) {
+                        System.out.println("Game over: Black Wins");
+                    }
+                    else {
+                        King whiteKing = (King)figures.getBoard()[whiteKingPos.getY()][whiteKingPos.getX()];
+                        if (whiteKing.checkmate(figures.getBoard(), 0)) {
+                            System.out.println("CHECKMATE WHITE");
+                            
+                        }
                     }
 
+                    // Looking for black checkmate
                     Position blackKingPos = King.find(figures.getBoard(), AbstractFigure.Color.BLACK);
-                    King blackKing = (King)figures.getBoard()[blackKingPos.getX()][blackKingPos.getY()];
-                    if (blackKing.checkmate(figures.getBoard(), 0)) {
-                        System.out.println("CHECKMATE BLACK");
+                    if (blackKingPos == null) {
+                        System.out.println("Game over: White Wins");
+                    }
+                    else {
+                        King blackKing = (King)figures.getBoard()[blackKingPos.getY()][blackKingPos.getX()];
+                        if (blackKing.checkmate(figures.getBoard(), 0)) {
+                            System.out.println("CHECKMATE BLACK");
+                        }
                     }
                 }
             }

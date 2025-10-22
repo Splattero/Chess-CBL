@@ -53,41 +53,34 @@ public class King extends AbstractFigure {
     }
 
     public boolean checkmate(AbstractFigure[][] figures, int recursiveOrder) {
-        boolean check = false;
-
         // If already checked all possibilities and still not safe (recursiveOrder > 8) then will return a chain of trues
         if (recursiveOrder > 8) {
             return true;
         } else {
             // Simulating situation where king moves to another position (starts with current position at order 0).
-            System.out.println("Order: " + recursiveOrder);
             Position simulatedPos = getPotentialMove(recursiveOrder);
 
             // Checking if chosen position exists on the board.
             boolean positionExists = !(simulatedPos.getX() < 0 || simulatedPos.getX() > 7 || simulatedPos.getY() < 0 || simulatedPos.getY() > 7);
 
+            // Getting position of king in passed board array (needed because it changes with each recursive call of method)
+            Position kingPos = King.find(figures, this.color);
+
             // If king can get to said position then continue
             if (positionExists && (isMoveValid(simulatedPos, figures) || simulatedPos == position)) {
-
-                System.out.println("Simulated Position: (" + simulatedPos.getY() + "," + simulatedPos.getX() + ")");
 
                 // Deep clones the board to not modify the actual game board while trying simulated positions
                 AbstractFigure[][] copy = FiguresInit.cloneBoard(figures);
 
                 // Deletes king from current position and assigns to simulated one (on copy of board)
-                AbstractFigure kingTemp = copy[position.getY()][position.getX()];
-                copy[position.getY()][position.getX()] = null;
+                AbstractFigure kingTemp = copy[kingPos.getY()][kingPos.getX()];
+                copy[kingPos.getY()][kingPos.getX()] = null;
                 copy[simulatedPos.getY()][simulatedPos.getX()] = kingTemp;
                 kingTemp.setPosition(simulatedPos);
-
-                // FOR DEBUGGING
-                printBoard(copy);
 
                 // Iterating through all figures to see if any are able to move on the king
                 for (int i = 0; i < copy.length; i++) {
                     for (int j = 0; j < copy.length; j++) {
-
-                        System.out.println("I: " + i + "   J: " + j);
 
                         // If so (king in danger) then recursively call function with new king position (potential move)
                         if (copy[i][j] != null && copy[i][j].isMoveValid(simulatedPos, copy)) {
@@ -135,7 +128,6 @@ public class King extends AbstractFigure {
                         return false;
                     } 
                     else {
-                        System.out.print("Added Killer");
                         killerPositions.add(fig.getPosition());
                     }
                 }
@@ -195,7 +187,6 @@ public class King extends AbstractFigure {
     private boolean canBeHit(AbstractFigure[][] board) {
         // For clarity
         Position kingPos = this.position;
-        printBoard(board);
 
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
@@ -211,6 +202,27 @@ public class King extends AbstractFigure {
         return false;
     }
 
+    
+    public static final Position find(AbstractFigure[][] figures, AbstractFigure.Color teamColor) {
+        Position kingPos = null;
+
+        for (int i = 0; i < figures.length; i++) {
+            for (int j = 0; j < figures.length; j++) {
+                // Check if there is a figure on the given position (necessary to avoid null pointer exception)
+                if (figures[i][j] != null) {
+                    // Check if figure is king of given color. If so sets kingPos to position and breaks loop
+                    if (figures[i][j].getClass() == King.class && figures[i][j].color == teamColor) {
+                        kingPos = new Position(j, i);
+                        break;
+                    }
+                }
+            }
+        }
+
+        return kingPos;
+    }
+        
+    /*
     private void printBoard(AbstractFigure[][] board) {
         System.out.println("");
         for (int i = 0; i < 8; i++) {
@@ -221,23 +233,5 @@ public class King extends AbstractFigure {
             System.out.println("");
         }
     }
-
-    public static final Position find(AbstractFigure[][] figures, AbstractFigure.Color teamColor) {
-        Position kingPos = null;
-
-        for (int i = 0; i < figures.length; i++) {
-            for (int j = 0; j < figures.length; j++) {
-                // Check if there is a figure on the given position (necessary to avoid null pointer exception)
-                if (figures[i][j] != null) {
-                    // Check if figure is king of given color. If so sets kingPos to position and breaks loop
-                    if (figures[i][j].getClass() == King.class && figures[i][j].color == teamColor) {
-                        kingPos = new Position(i, j);
-                        break;
-                    }
-                }
-            }
-        }
-
-        return kingPos;
-    }
+    */
 }
