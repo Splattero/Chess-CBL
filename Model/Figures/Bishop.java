@@ -11,7 +11,7 @@ public class Bishop extends AbstractFigure {
     }
 
     @Override
-    public boolean isMoveValid (Position target, AbstractFigure[][] figure, Player playerInTurn) {
+    public boolean isMoveValid (Position target, AbstractFigure[][] figure) {
 
         //Current position
         int xCurrent = position.getX();

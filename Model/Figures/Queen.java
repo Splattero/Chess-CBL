@@ -11,7 +11,7 @@ public class Queen extends AbstractFigure {
     }
     
     @Override
-    public boolean isMoveValid(Position target, AbstractFigure[][] figures, Player playerInTurn) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
         System.out.println("Checking if move valid");
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();

@@ -1,7 +1,6 @@
 package Model.Figures;
 import javax.swing.ImageIcon;
 import Model.Position;
-import Game.Player;
 
 /**
  * Superclass for base properties inherited by every figure class
@@ -52,13 +51,5 @@ public abstract class AbstractFigure {
         this.position = newPos;
     }
     
-    public abstract boolean isMoveValid(Position target, AbstractFigure[][] board, Player playerInTurn);
-
-    protected void changePlayer(Player playerInTurn) {
-        if (String.valueOf(playerInTurn.color).equals("WHITE")) {
-            playerInTurn.setPlayerColor(Player.Color.BLACK);
-        } else {
-            playerInTurn.setPlayerColor(Player.Color.WHITE);
-        }
-    }
+    public abstract boolean isMoveValid(Position target, AbstractFigure[][] board);
 }

@@ -32,7 +32,7 @@ public class Controller {
             AbstractFigure moving = figures.getPiece(selected);
             if (String.valueOf(moving.getColor()).equals(String.valueOf(playerInTurn.color))) {
                 if (moving != null
-                    && moving.isMoveValid(clickedPos, figures.getBoard(), playerInTurn)) {
+                    && moving.isMoveValid(clickedPos, figures.getBoard())) {
                     changePlayer(playerInTurn);
                     figures.movePiece(selected, clickedPos);
                 }

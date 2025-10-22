@@ -13,7 +13,7 @@ public class Castle extends AbstractFigure {
     }
     
     @Override
-    public boolean isMoveValid(Position target, AbstractFigure[][] figures, Player playerInTurn) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
 
         int xCurrent = position.getX();
         int yCurrent = position.getY();
