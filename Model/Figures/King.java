@@ -1,5 +1,7 @@
 package Model.Figures;
 
+import java.util.ArrayList;
+
 import javax.swing.ImageIcon;
 import Model.FiguresInit;
 import Model.Position;
@@ -51,18 +53,20 @@ public class King extends AbstractFigure {
     }
 
     public boolean checkmate(AbstractFigure[][] figures, int recursiveOrder) {
+        boolean check = false;
+
         // If already checked all possibilities and still not safe (recursiveOrder > 8) then will return a chain of trues
         if (recursiveOrder > 8) {
             return true;
         } else {
-            // Simulating situation where king moves to another position.
+            // Simulating situation where king moves to another position (starts with current position at order 0).
             System.out.println("Order: " + recursiveOrder);
             Position simulatedPos = getPotentialMove(recursiveOrder);
 
             // Checking if chosen position exists on the board.
             boolean positionExists = !(simulatedPos.getX() < 0 || simulatedPos.getX() > 7 || simulatedPos.getY() < 0 || simulatedPos.getY() > 7);
 
-            // If king can make chosen move then continue
+            // If king can get to said position then continue
             if (positionExists && (isMoveValid(simulatedPos, figures) || simulatedPos == position)) {
 
                 System.out.println("Simulated Position: (" + simulatedPos.getY() + "," + simulatedPos.getX() + ")");
@@ -77,7 +81,7 @@ public class King extends AbstractFigure {
                 kingTemp.setPosition(simulatedPos);
 
                 // FOR DEBUGGING
-                printArray(copy);
+                printBoard(copy);
 
                 // Iterating through all figures to see if any are able to move on the king
                 for (int i = 0; i < copy.length; i++) {
@@ -87,21 +91,127 @@ public class King extends AbstractFigure {
 
                         // If so (king in danger) then recursively call function with new king position (potential move)
                         if (copy[i][j] != null && copy[i][j].isMoveValid(simulatedPos, copy)) {
-                            return checkmate(copy, recursiveOrder + 1);
+
+                            if (recursiveOrder == 0) {
+                                // If all positions have been exhausted and there exists no safety then check if possible to block
+                                if (checkmate(copy, recursiveOrder + 1)) {
+                                    return !isBlockPossible(copy);
+                                }
+                                else {
+                                    // If there exists safe position the method returns false
+                                    return false;
+                                }
+                            }
+                            // If recursiveOrder != 1 then continue the recursion to check if there exists a safe position
+                            else {
+                                return checkmate(copy, recursiveOrder + 1);
+                            }
                         }
                     }
                 }
             } else {
-                // If potential move not possible move on to next possible move
+                // If position does not exist or not reachable by king continue to next potential move
                 return checkmate(figures, recursiveOrder + 1);
             }
         }
 
-        // If no figures can move on king then he is safe (no checkmate)
         return false;
     }
 
-    private void printArray(AbstractFigure[][] board) {
+    private boolean isBlockPossible(AbstractFigure[][] board) {
+        // Make a dynamic array that will house figures that can move on king
+        ArrayList<Position> killerPositions = new ArrayList<Position>();
+        // For clarity
+        Position kingPos = this.position;
+
+        // Populate killers array
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[i].length; j++) {
+                // If not null and can move on king add to array
+                AbstractFigure fig = board[i][j];
+                if (fig != null && fig.isMoveValid(kingPos, board)) {
+                    // Cannot block knight (automatically return false)
+                    if (fig.getClass() == Knight.class) {
+                        return false;
+                    } 
+                    else {
+                        System.out.print("Added Killer");
+                        killerPositions.add(fig.getPosition());
+                    }
+                }
+            }
+        }
+
+        // If the checkmate is blockable then all killers will share one or more square such that placing a figure there
+        // will block their move on the king. As such it is only required to look at the space between any single one of
+        // the killers and the king.
+        Position killerOnePos = killerPositions.get(0);
+
+        int deltaX = kingPos.getX() - killerOnePos.getX();
+        int deltaY = kingPos.getY() - killerOnePos.getY();
+
+        // Iterating though all squares between king and killer
+        for (int i = 0; i < Math.abs(deltaX); i++) {
+            for (int j = 0; j < Math.abs(deltaY); j++) {
+
+                // Determining square between king and killer
+                int xCoord = kingPos.getX() - (int)Math.signum(deltaX)*i;
+                int yCoord = kingPos.getY() - (int)Math.signum(deltaY)*j;
+                Position blockPos = new Position(xCoord, yCoord);
+
+                // Iterating through all figures on board
+                for (int k = 0; k < board.length; k++) {
+                    for (int l = 0; l < board[k].length; l++) {
+                        boolean blocked = false;
+                        AbstractFigure fig = board[k][l];
+
+                        // Checking if figure is on the same team and can move to block position
+                        if (fig != null && fig.color == this.color && fig.isMoveValid(blockPos, board)) {
+
+                            // Make a copy of the board and on said copy move the teammate to the position (blockPos)
+                            AbstractFigure boardCopy[][] = FiguresInit.cloneBoard(board);
+                            boardCopy[k][l] = null;
+                            boardCopy[blockPos.getY()][blockPos.getX()] = fig;
+
+                            // Checking if check still exists when teammate figure moved into block position
+                            if (!canBeHit(boardCopy)) {
+                                blocked = true;
+                            }
+                        }
+
+                        // If succesfully blocked (checkmate returns false) then method returns true
+                        if (blocked == true) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+
+        // If cannot find a viable block position then return false
+        return false;
+    }
+
+    private boolean canBeHit(AbstractFigure[][] board) {
+        // For clarity
+        Position kingPos = this.position;
+        printBoard(board);
+
+        for (int i = 0; i < board.length; i++) {
+            for (int j = 0; j < board[i].length; j++) {
+                AbstractFigure fig = board[i][j];
+                // If the figure can move on king (must be enemy) then return true
+                if (fig != null && fig.isMoveValid(kingPos, board)) {
+                    return true;
+                }
+            }
+        }
+
+        // If no one can move on king return false
+        return false;
+    }
+
+    private void printBoard(AbstractFigure[][] board) {
         System.out.println("");
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
