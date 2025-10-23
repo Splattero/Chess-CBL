@@ -4,10 +4,6 @@ import javax.swing.ImageIcon;
 
 import Model.Position;
 
-import Game.Controller;
-
-import Game.Player;
-
 
 public class Pawn extends AbstractFigure {
 
@@ -19,7 +15,7 @@ public class Pawn extends AbstractFigure {
     }
 
     @Override
-    public boolean isMoveValid(Position target, AbstractFigure[][] figures, Player playerInTurn) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
 
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();
