@@ -123,13 +123,7 @@ public class King extends AbstractFigure {
                 // If not null and can move on king add to array
                 AbstractFigure fig = board[i][j];
                 if (fig != null && fig.isMoveValid(kingPos, board)) {
-                    // Cannot block knight (automatically return false)
-                    if (fig.getClass() == Knight.class) {
-                        return false;
-                    } 
-                    else {
-                        killerPositions.add(fig.getPosition());
-                    }
+                    killerPositions.add(fig.getPosition());
                 }
             }
         }
@@ -143,8 +137,8 @@ public class King extends AbstractFigure {
         int deltaY = kingPos.getY() - killerOnePos.getY();
 
         // Iterating though all squares between king and killer
-        for (int i = 0; i < Math.abs(deltaX); i++) {
-            for (int j = 0; j < Math.abs(deltaY); j++) {
+        for (int i = 0; i <= Math.abs(deltaX); i++) {
+            for (int j = 0; j <= Math.abs(deltaY); j++) {
 
                 // Determining square between king and killer
                 int xCoord = kingPos.getX() - (int)Math.signum(deltaX)*i;
@@ -222,7 +216,7 @@ public class King extends AbstractFigure {
         return kingPos;
     }
         
-    /*
+    /* 
     private void printBoard(AbstractFigure[][] board) {
         System.out.println("");
         for (int i = 0; i < 8; i++) {
@@ -234,4 +228,5 @@ public class King extends AbstractFigure {
         }
     }
     */
+    
 }
