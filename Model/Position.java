@@ -39,8 +39,8 @@ public class Position {
 
     //Translates position from internal system to chess board coordinates
     public String translateToString() {
-        String xCoord = String.valueOf((char) (xIndex + 65));
-        String yCoord = String.valueOf(yIndex + 1);
-        return xCoord + yCoord;
+        String xCoord = String.valueOf(xIndex);
+        String yCoord = String.valueOf(yIndex);
+        return xCoord + " " + yCoord;
     }
 }
