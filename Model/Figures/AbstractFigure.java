@@ -47,9 +47,15 @@ public abstract class AbstractFigure {
     }
     
 
+    public String getType() {
+        return type;
+    }
+
+
     public void setPosition(Position newPos) {
         this.position = newPos;
     }
-    
+
+
     public abstract boolean isMoveValid(Position target, AbstractFigure[][] board);
 }

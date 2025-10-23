@@ -4,6 +4,7 @@ import javax.swing.ImageIcon;
 
 import Model.Position;
 
+
 public class Castle extends AbstractFigure {
 
 
@@ -67,7 +68,5 @@ public class Castle extends AbstractFigure {
             return false;
         }
         return true;
-        
-
     }
 }

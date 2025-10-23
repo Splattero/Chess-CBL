@@ -3,6 +3,7 @@ package Model.Figures;
 import javax.swing.ImageIcon;
 import Model.Position;
 
+
 public class Queen extends AbstractFigure {
 
     public Queen(Color color, Position position, ImageIcon icon) {
@@ -11,7 +12,6 @@ public class Queen extends AbstractFigure {
     
     @Override
     public boolean isMoveValid(Position target, AbstractFigure[][] figures) {
-        System.out.println("Checking if move valid");
         int xMove = target.getX() - position.getX();
         int yMove = target.getY() - position.getY();
         boolean nullMove = (xMove == 0 && yMove == 0);

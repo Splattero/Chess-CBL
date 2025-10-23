@@ -1,7 +1,6 @@
 package Model.Figures;
 
 import javax.swing.ImageIcon;
-
 import Model.Position;
 
 public class Knight extends AbstractFigure {
@@ -20,7 +19,7 @@ public class Knight extends AbstractFigure {
         if (!occupied || (occupied && figures[target.getY()][target.getX()].color != color)) {
 
             // Checks for L shape move
-            if (Math.abs(xMove) + Math.abs(yMove) == 3) {
+            if (Math.abs(xMove) + Math.abs(yMove) == 3 && (Math.abs(yMove) < 3 && Math.abs(xMove) < 3)) {
                 return true;
             }
         }

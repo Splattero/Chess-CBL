@@ -49,7 +49,5 @@ public class Bishop extends AbstractFigure {
             nextY += yDirection;
         }
         return true;
-        
-
     }
 }
