@@ -6,6 +6,7 @@ import Model.*;
 import Model.Figures.AbstractFigure;
 import Model.Figures.King;
 import ui.ChessBoardPanel;
+import ui.GameOver;
 import Networking.Client;
 import java.net.UnknownHostException;
 
@@ -113,12 +114,13 @@ public class Controller {
                         Position whiteKingPos 
                             = King.find(figures.getBoard(), AbstractFigure.Color.WHITE);
                         if (whiteKingPos == null) {
-                            System.out.println("Game over: Black Wins");
+                            new GameOver("Game over: Black Wins");
+                            
                         } else {
                             King whiteKing 
                                 = (King)figures.getBoard()[whiteKingPos.getY()][whiteKingPos.getX()];
                             if (whiteKing.checkmate(figures.getBoard(), 0)) {
-                                System.out.println("CHECKMATE WHITE");
+                                new GameOver("CHECKMATE WHITE");
                                 
                             }
                         }
@@ -127,13 +129,13 @@ public class Controller {
                         Position blackKingPos 
                             = King.find(figures.getBoard(), AbstractFigure.Color.BLACK);
                         if (blackKingPos == null) {
-                            System.out.println("Game over: White Wins");
+                            new GameOver("Game over: White Wins");
                         }
                         else {
                             King blackKing 
                                 = (King)figures.getBoard()[blackKingPos.getY()][blackKingPos.getX()];
                             if (blackKing.checkmate(figures.getBoard(), 0)) {
-                                System.out.println("CHECKMATE BLACK");
+                                new GameOver("CHECKMATE BLACK");
                             }
                         }
                     }

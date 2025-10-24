@@ -108,5 +108,4 @@ public class EntryScreen extends JFrame {
         setVisible(false);
         new JoinGame();
     }
-
 }

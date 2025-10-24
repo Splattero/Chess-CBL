@@ -14,6 +14,7 @@ public class ChessFrame extends JFrame {
         setSize(800, 800);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
+        setResizable(false);
 
         JPanel newGamePanel = new JPanel();
         JButton btn = new JButton("New Game");
