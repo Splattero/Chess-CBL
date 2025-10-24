@@ -1,10 +1,7 @@
 package Game;
 
 import java.io.IOException;
-
-import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
-
 import Model.*;
 import Model.Figures.AbstractFigure;
 import Model.Figures.King;
@@ -12,8 +9,9 @@ import ui.ChessBoardPanel;
 import Networking.Client;
 import java.net.UnknownHostException;
 
+/** Connects the UI with the logic behind the game.
+ */
 public class Controller {
-
     private FiguresInit figures;
     private ChessBoardPanel boardButtons;
     private Position selected;
@@ -24,12 +22,18 @@ public class Controller {
 
     public Position startPos;
 
+    /**Constructor of the Controller without networking.
+     * @param model Figures on the board.
+     */
     public Controller(FiguresInit model) {
-        this.figures = model;   
+        this.figures = model;
         this.colorOfPlayer = null;
     }
 
-    public Controller(FiguresInit model,String ipAddress, boolean isHost) throws IOException {
+    /**Constructor of the Controller with networking.
+     * @param model Figures on the board.
+     */
+    public Controller(FiguresInit model, String ipAddress, boolean isHost) throws IOException {
         this.figures = model;
         this.isHost = isHost;
         if (this.isHost) {
@@ -48,6 +52,10 @@ public class Controller {
 
     }
     
+    /** Processes new moves received from another the server.
+     * @param start Position before the move.
+     * @param end Position after the move.
+     */
     public void received(Position start, Position end) {
         SwingUtilities.invokeLater(() -> {
             figures.movePiece(start, end);
@@ -55,20 +63,31 @@ public class Controller {
         });
     }
 
+    /**Sets the buttons on the board and refreshes the icons.
+     * @param boardButtons buttons on the board.
+     */
     public void setBoard(ChessBoardPanel boardButtons) {
         this.boardButtons = boardButtons;
         refreshBoardIcons();
     }
 
+    /**The logic on click of a square.
+     * @param x x coordinate of the clicked button.
+     * @param y y coordinate of the clicked button.
+     */
     public void onSquareClicked(int x, int y) {
         if (this.colorOfPlayer == null
-                || String.valueOf(this.colorOfPlayer.color).equals(String.valueOf(playerInTurn.color))) {
+                || String.valueOf(this.colorOfPlayer.color)
+                    .equals(String.valueOf(playerInTurn.color))) {
             Position clickedPos = new Position(x, y);
             AbstractFigure piece = figures.getPiece(clickedPos);
 
             // Checking if already selected a square
             if (selected == null) {
-                // If so and there exists a figure on square then set the starting position to the selected square
+                /*
+                If so and there exists a figure on square,
+                         then set the starting position to the selected square
+                 */
                 if (piece != null) {
                     selected = clickedPos;
                     startPos = clickedPos;
@@ -91,12 +110,13 @@ public class Controller {
                         changePlayer(playerInTurn);
                         
                         // Looking for white checkmate
-                        Position whiteKingPos = King.find(figures.getBoard(), AbstractFigure.Color.WHITE);
+                        Position whiteKingPos 
+                            = King.find(figures.getBoard(), AbstractFigure.Color.WHITE);
                         if (whiteKingPos == null) {
                             System.out.println("Game over: Black Wins");
-                        }
-                        else {
-                            King whiteKing = (King)figures.getBoard()[whiteKingPos.getY()][whiteKingPos.getX()];
+                        } else {
+                            King whiteKing 
+                                = (King)figures.getBoard()[whiteKingPos.getY()][whiteKingPos.getX()];
                             if (whiteKing.checkmate(figures.getBoard(), 0)) {
                                 System.out.println("CHECKMATE WHITE");
                                 
@@ -104,12 +124,14 @@ public class Controller {
                         }
 
                         // Looking for black checkmate
-                        Position blackKingPos = King.find(figures.getBoard(), AbstractFigure.Color.BLACK);
+                        Position blackKingPos 
+                            = King.find(figures.getBoard(), AbstractFigure.Color.BLACK);
                         if (blackKingPos == null) {
                             System.out.println("Game over: White Wins");
                         }
                         else {
-                            King blackKing = (King)figures.getBoard()[blackKingPos.getY()][blackKingPos.getX()];
+                            King blackKing 
+                                = (King)figures.getBoard()[blackKingPos.getY()][blackKingPos.getX()];
                             if (blackKing.checkmate(figures.getBoard(), 0)) {
                                 System.out.println("CHECKMATE BLACK");
                             }
@@ -137,6 +159,9 @@ public class Controller {
         }
     }
 
+    /** Changes the player in turn.
+     * @param playerInTurn keeps track of the player in turn.
+     */
     public void changePlayer(Player playerInTurn) {
         if (String.valueOf(playerInTurn.color).equals("WHITE")) {
             playerInTurn.setPlayerColor(Player.Color.BLACK);

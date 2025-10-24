@@ -6,6 +6,10 @@ import javax.swing.ImageIcon;
 import Model.FiguresInit;
 import Model.Position;
 
+/** The class of the Bishop figure.
+ * Extends the AbstractFigure class.
+ * Implements checkmate logic.
+ */
 public class King extends AbstractFigure {
 
     public King(Color color, Position position, ImageIcon icon) {
@@ -36,7 +40,10 @@ public class King extends AbstractFigure {
         return false;
     }
 
-    // Function to get all potential moves the king can make around his current position (used for checkmate method)
+    /*
+    Function to get all potential moves,
+            that the king can make around his current position (used for checkmate method)
+    */
     public Position getPotentialMove(int order) {
         switch (order) {
             case 0: return position;
@@ -215,18 +222,4 @@ public class King extends AbstractFigure {
 
         return kingPos;
     }
-        
-    /* 
-    private void printBoard(AbstractFigure[][] board) {
-        System.out.println("");
-        for (int i = 0; i < 8; i++) {
-            for (int j = 0; j < 8; j++) {
-                char present = (board[i][j] != null) ? '1' : ' ';
-                System.out.print("[" + present + "]  ");
-            }
-            System.out.println("");
-        }
-    }
-    */
-    
 }

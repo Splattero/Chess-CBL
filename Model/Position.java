@@ -24,6 +24,11 @@ public class Position {
         this.setPos(x, y);
     }
     
+    /**
+     * Setter function.
+     * @param x The x coordinate to which to be set.
+     * @param y The y coordinate to which to be set.
+     */
     public void setPos(int x, int y) {
         xIndex = x;
         yIndex = y;
@@ -37,7 +42,8 @@ public class Position {
         return yIndex;
     }
 
-    //Translates position from internal system to chess board coordinates
+    /** Translates position from internal system to chess board coordinates.
+     */
     public String translateToString() {
         String xCoord = String.valueOf(xIndex);
         String yCoord = String.valueOf(yIndex);

@@ -4,7 +4,9 @@ import javax.swing.ImageIcon;
 
 import Model.Position;
 
-
+/** The class of the Pawn figure.
+ * Extends the AbstractFigure class.
+ */
 public class Pawn extends AbstractFigure {
 
     // True on first move. Required to modify pawn behaviour and allow double move at the beginning.
