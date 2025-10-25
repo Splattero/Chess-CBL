@@ -117,6 +117,7 @@ public class Controller {
                         if (whiteKingPos == null) {
                             new GameOver("Game over: Black Wins");
                             gameOver = true;
+                            boardButtons.getFrame();
                             
                         } else {
                             King whiteKing 
@@ -124,6 +125,7 @@ public class Controller {
                             if (whiteKing.checkmate(figures.getBoard(), 0)) {
                                 new GameOver("CHECKMATE WHITE");
                                 gameOver = true;
+                                boardButtons.getFrame();
                             }
                         }
 
@@ -133,6 +135,7 @@ public class Controller {
                         if (blackKingPos == null) {
                             new GameOver("Game over: White Wins");
                             gameOver = true;
+                            boardButtons.getFrame();
                         }
                         else {
                             King blackKing 
@@ -140,6 +143,7 @@ public class Controller {
                             if (blackKing.checkmate(figures.getBoard(), 0)) {
                                 new GameOver("CHECKMATE BLACK");
                                 gameOver = true;
+                                boardButtons.getFrame();
                             }
                         }
                     }

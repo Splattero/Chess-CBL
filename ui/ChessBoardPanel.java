@@ -38,4 +38,8 @@ public class ChessBoardPanel extends JPanel {
     public void clearIcon(int x, int y) {
         squares[y][x].setIcon(null);
     }
+
+    public void getFrame() {
+        SwingUtilities.getWindowAncestor(this).setVisible(false);
+    }
 }
