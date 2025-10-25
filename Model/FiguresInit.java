@@ -4,7 +4,8 @@ import java.awt.Image;
 import java.io.File;
 import javax.swing.ImageIcon;
 
-/** Initializes the start set of figures for a chess game, along with their coordinates and icons.
+/** 
+ * Initializes the start set of figures for a chess game, along with their coordinates and icons.
  */
 public class FiguresInit {
 
@@ -43,7 +44,6 @@ public class FiguresInit {
         figures[target.getY()][target.getX()] = fig;
         fig.setPosition(target);
     }
-
 
 
     /**
@@ -96,6 +96,7 @@ public class FiguresInit {
         }
     }
 
+
     private String getIconName(Class c, AbstractFigure.Color color) {
         if (color == AbstractFigure.Color.WHITE) {
             if (c == Castle.class) {
@@ -133,6 +134,7 @@ public class FiguresInit {
         return "";
     }
 
+
     /**Returns the icon for the specific figure.
      * @param name the color and the name of the piece concatinated.
      * @return returns the resized version of the found icon.
@@ -157,6 +159,16 @@ public class FiguresInit {
         return new ImageIcon(scaledImage);
     }
     
+
+    /**
+     * Custom static method used to deep clone the 8x8 array of figures representing the state of the board. Necessary for the 
+     * checkmate method in King.java for simulating potential positions of the king (otherwise would modify actual board 
+     * because of references to original array).
+     * 
+     * @param original 8x8 Array representing state of board to be cloned
+     * 
+     * @return A deserialized / dereferenced copy of the board array
+     */
     public static final AbstractFigure[][] cloneBoard(AbstractFigure[][] original) {
         // Initializing copy array
         AbstractFigure boardCopy[][] = new AbstractFigure[original.length][original[0].length];
