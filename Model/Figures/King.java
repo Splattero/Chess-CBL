@@ -6,7 +6,8 @@ import javax.swing.ImageIcon;
 import Model.FiguresInit;
 import Model.Position;
 
-/** The class of the King figure.
+/** 
+ * The class of the King figure.
  * Extends the AbstractFigure class.
  * Implements checkmate logic.
  */
@@ -40,7 +41,7 @@ public class King extends AbstractFigure {
         return false;
     }
 
-    
+
     /**
      * Method that returns all the potential moves the king can make in a one square radius around him.
      * @param order Dictates which potential move to return (1 up, 1 down, 1 up 1 right, etc).
@@ -192,9 +193,12 @@ public class King extends AbstractFigure {
 
                             // Make a copy of the board and on said copy move the teammate to the position (blockPos)
                             AbstractFigure boardCopy[][] = FiguresInit.cloneBoard(board);
+                            boardCopy[blockPos.getY()][blockPos.getX()] = boardCopy[k][l];
                             boardCopy[k][l] = null;
-                            boardCopy[blockPos.getY()][blockPos.getX()] = fig;
 
+                            // Setting the internal position of the figure to avoid discrepancies between array index
+                            boardCopy[blockPos.getY()][blockPos.getX()].setPosition(blockPos);
+                            
                             // Checking if check still exists when teammate figure moved into block position
                             if (!canBeHit(boardCopy)) {
                                 blocked = true;
@@ -227,9 +231,11 @@ public class King extends AbstractFigure {
         // For clarity
         Position kingPos = this.position;
 
+        // Iterate through all figures in the board
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
                 AbstractFigure fig = board[i][j];
+
                 // If the figure can move on king (must be enemy) then return true
                 if (fig != null && fig.isMoveValid(kingPos, board)) {
                     return true;
@@ -269,4 +275,20 @@ public class King extends AbstractFigure {
 
         return kingPos;
     }
+
+
+    // DEBUG METHOD
+
+    /*
+    private void printBoard(AbstractFigure[][] board) {
+        System.out.println("");
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                char present = (board[i][j] != null) ? '1' : ' ';
+                System.out.print("[" + present + "]  ");
+            }
+            System.out.println("");
+        }
+    }
+    */
 }
