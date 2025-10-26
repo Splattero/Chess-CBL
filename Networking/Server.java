@@ -18,7 +18,7 @@ public class Server {
     }
 
     /** Initializes the server and waits for exactly two players.
-     * @throws IOException IO exception is thrown when creating a socket.
+     * @throws IOException IO exception could be thrown when creating a socket.
      */
     public void start() throws IOException {
         

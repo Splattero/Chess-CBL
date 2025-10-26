@@ -3,9 +3,10 @@ package ui;
 import javax.swing.*;
 
 import java.awt.*;
-
 import Game.Controller;
 
+/** Panel including the playing squares.
+ */
 public class ChessBoardPanel extends JPanel {
     
     private JButton[][] squares = new JButton[8][8];
@@ -22,8 +23,10 @@ public class ChessBoardPanel extends JPanel {
             for (int j = 0; j < 8; j++) {
                 JButton btn = new JButton();
                 btn.setBackground(((j + i) % 2 == 0) ? Color.WHITE : Color.BLACK);
+
                 final int row = j;
                 final int col = i;
+                
                 btn.addActionListener(e -> controller.onSquareClicked(row, col));
                 squares[i][j] = btn;
                 add(btn);
@@ -39,7 +42,9 @@ public class ChessBoardPanel extends JPanel {
         squares[y][x].setIcon(null);
     }
 
-    public void getFrame() {
+    /** Executed when the game is over.
+     */
+    public void hideFrame() {
         SwingUtilities.getWindowAncestor(this).setVisible(false);
     }
 }

@@ -20,7 +20,7 @@ public class Client {
      * @param host Host's IP address.
      * @param port Port.
      * @param controller Applied game logic.
-     * @throws IOException If IO exception is thrown when creating a socket.
+     * @throws IOException If IO exception could be thrown when creating a socket.
      */
     public Client(String host, int port, Controller controller) throws IOException {
         this.socket = new Socket(host, port);
