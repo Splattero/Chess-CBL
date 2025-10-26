@@ -114,7 +114,6 @@ public class Controller {
                             = King.find(figures.getBoard(), AbstractFigure.Color.WHITE);
                         if (whiteKingPos == null) {
                             new GameOver("Game over: Black Wins");
-                            gameOver = true;
                             boardButtons.hideFrame();
                             
                         } else {
@@ -122,7 +121,6 @@ public class Controller {
                                 = (King)figures.getBoard()[whiteKingPos.getY()][whiteKingPos.getX()];
                             if (whiteKing.checkmate(figures.getBoard(), 0)) {
                                 new GameOver("CHECKMATE WHITE");
-                                gameOver = true;
                                 boardButtons.hideFrame();
                             }
                         }
@@ -132,7 +130,6 @@ public class Controller {
                             = King.find(figures.getBoard(), AbstractFigure.Color.BLACK);
                         if (blackKingPos == null) {
                             new GameOver("Game over: White Wins");
-                            gameOver = true;
                             boardButtons.hideFrame();
                         }
                         else {
@@ -140,7 +137,6 @@ public class Controller {
                                 = (King)figures.getBoard()[blackKingPos.getY()][blackKingPos.getX()];
                             if (blackKing.checkmate(figures.getBoard(), 0)) {
                                 new GameOver("CHECKMATE BLACK");
-                                gameOver = true;
                                 boardButtons.hideFrame();
                             }
                         }
