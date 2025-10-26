@@ -23,7 +23,9 @@ public class ChessFrame extends JFrame {
         JPanel newGamePanel = new JPanel();
         JButton btn = new JButton("New Game");
         btn.addActionListener(e -> newGameClicked());
-        newGamePanel.add(btn);
+        if (game.colorOfPlayer == null) {
+            newGamePanel.add(btn);
+        }
 
         add(newGamePanel, BorderLayout.NORTH);
         add(new ChessBoardLabels(board), BorderLayout.CENTER);

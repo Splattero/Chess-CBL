@@ -17,7 +17,7 @@ public class Controller {
     private ChessBoardPanel boardButtons;
     private Position selected;
     public Player playerInTurn = new Player(Player.Color.WHITE);
-    private Player colorOfPlayer;
+    public Player colorOfPlayer;
     private Client client = null;
     private boolean isHost;
 
