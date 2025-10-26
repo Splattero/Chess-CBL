@@ -1,7 +1,7 @@
 Digital chess with local multiplayer.
 
 HOW TO PLAY:  
-Run the executable file chessCBL.java
+Run the project.
 Upon doing so you are faced with the home screen and 3 options.  
 
 - New Game  
@@ -22,7 +22,7 @@ TOPICS OF CHOICE:
 - Git Version Control
 
 ASSETS:  
-All assets (.png and .jpg files) that are used are included in the program.
+All assets (.png files) that are used are included in the program.
 
 FEATURES TO TEST:
 - Checkmate Logic  
