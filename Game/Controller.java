@@ -20,7 +20,6 @@ public class Controller {
     private Player colorOfPlayer;
     private Client client = null;
     private boolean isHost;
-    private boolean gameOver = false;
 
     public Position startPos;
 
@@ -78,9 +77,8 @@ public class Controller {
      * @param y y coordinate of the clicked button.
      */
     public void onSquareClicked(int x, int y) {
-        if ((this.colorOfPlayer == null
-            || String.valueOf(this.colorOfPlayer.color).equals(String.valueOf(playerInTurn.color)))
-            && !gameOver) {
+        if (this.colorOfPlayer == null
+            || String.valueOf(this.colorOfPlayer.color).equals(String.valueOf(playerInTurn.color))) {
             Position clickedPos = new Position(x, y);
             AbstractFigure piece = figures.getPiece(clickedPos);
 
