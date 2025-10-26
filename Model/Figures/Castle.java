@@ -4,7 +4,9 @@ import javax.swing.ImageIcon;
 
 import Model.Position;
 
-
+/** The class of the Castle figure.
+ * Extends the AbstractFigure class.
+ */
 public class Castle extends AbstractFigure {
 
 

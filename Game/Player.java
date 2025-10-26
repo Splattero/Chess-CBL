@@ -1,7 +1,12 @@
 package Game;
 
+/** To manage the player's color.
+ */
 public class Player {
 
+    /**
+     * Allows only two possible colors of a player.
+     */
     public enum Color {
         WHITE,
         BLACK

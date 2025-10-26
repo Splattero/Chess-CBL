@@ -6,6 +6,11 @@ import javax.swing.ImageIcon;
 import Model.FiguresInit;
 import Model.Position;
 
+/** 
+ * The class of the King figure.
+ * Extends the AbstractFigure class.
+ * Implements checkmate logic.
+ */
 public class King extends AbstractFigure {
 
     public King(Color color, Position position, ImageIcon icon) {
@@ -36,7 +41,12 @@ public class King extends AbstractFigure {
         return false;
     }
 
-    // Function to get all potential moves the king can make around his current position (used for checkmate method)
+
+    /**
+     * Method that returns all the potential moves the king can make in a one square radius around him.
+     * @param order Dictates which potential move to return (1 up, 1 down, 1 up 1 right, etc).
+     * @return A position one square away from the king (which position is based on order passed)
+     */
     public Position getPotentialMove(int order) {
         switch (order) {
             case 0: return position;
@@ -52,6 +62,21 @@ public class King extends AbstractFigure {
         }
     }
 
+
+    /**
+     * Looks for checkmate. Works by first looping through all potential moves the king can legally make. If still in danger
+     * (meaning enemy figure has line of attack) then calls the isBlockPossible method and evaluates whether there exists any
+     * possibility to put an obstacle in the attackers path such that the king would be safe. If both of these cases prove to
+     * be false, then there is a checkmate. Works on a recursive basis.
+     * 
+     * @param figures Array of figures representing state of the board
+     * 
+     * @param recursiveOrder Represents the order of each call. With each recursive call the order is increased by one. Used to
+     * get the next potential move by king (see getPotentialMove method).
+     * 
+     * @return If recursive order is 0, returns true when the king has been checkmated. Otherwise returns true when an enemy
+     * figure can make a move on the king (is in danger)
+     */
     public boolean checkmate(AbstractFigure[][] figures, int recursiveOrder) {
         // If already checked all possibilities and still not safe (recursiveOrder > 8) then will return a chain of trues
         if (recursiveOrder > 8) {
@@ -111,6 +136,18 @@ public class King extends AbstractFigure {
         return false;
     }
 
+
+    /**
+     * Evaluates whether it is possible to block an imminent attack on the king. Called by the checkmate method when it 
+     * becomes clear that the king cannot escape the check by moving himself. Works by iterating through the board and 
+     * trying to place all friendy figures (only legal moves) in between the attacker and the king and then running 
+     * canBeHit method to see if danger still present.
+     * 
+     * @param board Array of figures representing the board state
+     * 
+     * @return True when there exits a legal move that can be made by a figure on the kings team such that any pre-existing
+     * attack on the king is blocked. False otherwise.
+     */
     private boolean isBlockPossible(AbstractFigure[][] board) {
         // Make a dynamic array that will house figures that can move on king
         ArrayList<Position> killerPositions = new ArrayList<Position>();
@@ -123,13 +160,7 @@ public class King extends AbstractFigure {
                 // If not null and can move on king add to array
                 AbstractFigure fig = board[i][j];
                 if (fig != null && fig.isMoveValid(kingPos, board)) {
-                    // Cannot block knight (automatically return false)
-                    if (fig.getClass() == Knight.class) {
-                        return false;
-                    } 
-                    else {
-                        killerPositions.add(fig.getPosition());
-                    }
+                    killerPositions.add(fig.getPosition());
                 }
             }
         }
@@ -143,8 +174,8 @@ public class King extends AbstractFigure {
         int deltaY = kingPos.getY() - killerOnePos.getY();
 
         // Iterating though all squares between king and killer
-        for (int i = 0; i < Math.abs(deltaX); i++) {
-            for (int j = 0; j < Math.abs(deltaY); j++) {
+        for (int i = 0; i <= Math.abs(deltaX); i++) {
+            for (int j = 0; j <= Math.abs(deltaY); j++) {
 
                 // Determining square between king and killer
                 int xCoord = kingPos.getX() - (int)Math.signum(deltaX)*i;
@@ -162,9 +193,12 @@ public class King extends AbstractFigure {
 
                             // Make a copy of the board and on said copy move the teammate to the position (blockPos)
                             AbstractFigure boardCopy[][] = FiguresInit.cloneBoard(board);
+                            boardCopy[blockPos.getY()][blockPos.getX()] = boardCopy[k][l];
                             boardCopy[k][l] = null;
-                            boardCopy[blockPos.getY()][blockPos.getX()] = fig;
 
+                            // Setting the internal position of the figure to avoid discrepancies between array index
+                            boardCopy[blockPos.getY()][blockPos.getX()].setPosition(blockPos);
+                            
                             // Checking if check still exists when teammate figure moved into block position
                             if (!canBeHit(boardCopy)) {
                                 blocked = true;
@@ -184,13 +218,24 @@ public class King extends AbstractFigure {
         return false;
     }
 
+
+    /**
+     * Checks whether a move can be made on the king by a figure on the enemy team. Used by the isBlockPossible method to 
+     * evaluate whether a block is succesful.
+     * 
+     * @param board Array of figures representing board state
+     * 
+     * @return True when the king is in danger (i.e. can be hit by enemy figure). False otherwise.
+     */
     private boolean canBeHit(AbstractFigure[][] board) {
         // For clarity
         Position kingPos = this.position;
 
+        // Iterate through all figures in the board
         for (int i = 0; i < board.length; i++) {
             for (int j = 0; j < board[i].length; j++) {
                 AbstractFigure fig = board[i][j];
+
                 // If the figure can move on king (must be enemy) then return true
                 if (fig != null && fig.isMoveValid(kingPos, board)) {
                     return true;
@@ -203,6 +248,15 @@ public class King extends AbstractFigure {
     }
 
     
+    /**
+     * Used to find the position of a king figure in the array of figures that represents the board state.
+     * 
+     * @param figures 8x8 Array of figures representing board state
+     * 
+     * @param teamColor Color of the king to be found
+     * 
+     * @return The position parameter of the king of chosen color
+     */
     public static final Position find(AbstractFigure[][] figures, AbstractFigure.Color teamColor) {
         Position kingPos = null;
 
@@ -221,7 +275,10 @@ public class King extends AbstractFigure {
 
         return kingPos;
     }
-        
+
+
+    // DEBUG METHOD
+
     /*
     private void printBoard(AbstractFigure[][] board) {
         System.out.println("");

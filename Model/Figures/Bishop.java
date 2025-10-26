@@ -3,6 +3,9 @@ package Model.Figures;
 import javax.swing.ImageIcon;
 import Model.Position;
 
+/** The class of the Bishop figure.
+ * Extends the AbstractFigure class.
+ */
 public class Bishop extends AbstractFigure {
 
     public Bishop(Color color, Position position, ImageIcon icon) {
@@ -10,7 +13,7 @@ public class Bishop extends AbstractFigure {
     }
 
     @Override
-    public boolean isMoveValid (Position target, AbstractFigure[][] figure) {
+    public boolean isMoveValid(Position target, AbstractFigure[][] figure) {
 
         //Current position
         int xCurrent = position.getX();

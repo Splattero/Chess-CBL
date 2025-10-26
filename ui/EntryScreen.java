@@ -7,19 +7,20 @@ import java.awt.GridLayout;
 import java.io.File;
 import java.io.IOException;
 import java.net.InetAddress;
-import java.net.UnknownHostException;
 import java.util.Scanner;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 import Networking.Server;
-
 import Game.Controller;
 import Model.FiguresInit;
 
+/** Screen rendered when the game is runned.
+ * Offers:
+ * Starting a new player on a single computer;
+ * Hosting a game;
+ * Joining already hosted game;
+ */
 public class EntryScreen extends JFrame {
 
     Scanner sc = new Scanner(System.in);
@@ -84,6 +85,9 @@ public class EntryScreen extends JFrame {
         new ChessFrame(controller, boardButtons);
     }
 
+    /** Creating a new Server listening on port 5000.
+     * @throws IOException  IO exception could be thrown when creating Server.
+     */
     public void gameCreated() throws IOException {
         new Thread(() -> {
             try {
@@ -100,6 +104,7 @@ public class EntryScreen extends JFrame {
         Controller controller = new Controller(figures, "", true);
         ChessBoardPanel boardButtons = new ChessBoardPanel(controller);
         controller.setBoard(boardButtons);
+        //Setting the title to be the host's IP.
         new ChessFrame(controller, boardButtons).setTitle("Host :" + ipAddress);
     }
 
@@ -108,5 +113,4 @@ public class EntryScreen extends JFrame {
         setVisible(false);
         new JoinGame();
     }
-
 }

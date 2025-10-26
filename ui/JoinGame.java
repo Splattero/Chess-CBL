@@ -16,6 +16,9 @@ import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.io.IOException;
 
+/** Rendered when "Join Game" button is clicked on the EntryScreen.
+ * Waits for input of the hosts IP to connect you to his game.
+ */
 public class JoinGame extends JFrame {
 
     private JTextField enterIp;
@@ -45,12 +48,14 @@ public class JoinGame extends JFrame {
         add(buttonPanel, BorderLayout.SOUTH);
 
         joinButton.addActionListener(e -> onClick());
-        cancelButton.addActionListener(e -> dispose());
+        //Closes the project
+        cancelButton.addActionListener(e -> System.exit(0));
 
         setVisible(true);
     }
 
     private void onClick() {
+        // Gets the text from the text field and removes spaces (if exist)
         String ip = enterIp.getText().trim();
         new Thread(() -> {
             try {

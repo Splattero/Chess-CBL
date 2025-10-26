@@ -4,6 +4,9 @@ import javax.swing.ImageIcon;
 import Model.Position;
 
 
+/** The class of the Queen figure.
+ * Extends the AbstractFigure class.
+ */
 public class Queen extends AbstractFigure {
 
     public Queen(Color color, Position position, ImageIcon icon) {
@@ -19,7 +22,7 @@ public class Queen extends AbstractFigure {
 
         // Checking if move is not null (0 change)
         if (!nullMove) {
-            // Occupied by enemy
+            // Occupied by enemy or not occupied
             if (occupied && figures[target.getY()][target.getX()].color != color || !occupied) {
 
                 // Establishing Direction for determining path
@@ -41,8 +44,10 @@ public class Queen extends AbstractFigure {
                 // Case 1: Diagonal Movement
                 if (Math.abs(xMove) == Math.abs(yMove)) {
                     // Checking if any obstacles in path
-                    for (int i = 1; i < xMove; i++) {
-                        AbstractFigure path = figures[position.getY() + (i*yDirection)][position.getX() + (i*xDirection)];
+                    for (int i = 1; i < Math.abs(xMove); i++) {
+                        AbstractFigure path 
+                                = figures[position.getY() + (i * yDirection)][position.getX()
+                                    + (i * xDirection)];
                         if (path != null) {
                             return false;
                         }
@@ -56,7 +61,8 @@ public class Queen extends AbstractFigure {
                 else if (xMove == 0) {
                     // Checking for obstacles in path
                     for (int i = 1; i < Math.abs(yMove); i++) {
-                        AbstractFigure path = figures[position.getY() + (i*yDirection)][position.getX()];
+                        AbstractFigure path 
+                            = figures[position.getY() + (i * yDirection)][position.getX()];
                         if (path != null) {
                             return false;
                         }
@@ -70,7 +76,8 @@ public class Queen extends AbstractFigure {
                 else if (yMove == 0) {
                     // Checking path for obstacles
                     for (int i = 1; i < Math.abs(xMove); i++) {
-                        AbstractFigure path = figures[position.getY()][position.getX() + (i*xDirection)];
+                        AbstractFigure path 
+                            = figures[position.getY()][position.getX() + (i * xDirection)];
                         if (path != null) {
                             return false;
                         }
