@@ -4,7 +4,7 @@ import javax.swing.ImageIcon;
 import Model.Position;
 
 
-/** The class of the Knight figure.
+/** The class of the Queen figure.
  * Extends the AbstractFigure class.
  */
 public class Queen extends AbstractFigure {
@@ -22,7 +22,7 @@ public class Queen extends AbstractFigure {
 
         // Checking if move is not null (0 change)
         if (!nullMove) {
-            // Occupied by enemy
+            // Occupied by enemy or not occupied
             if (occupied && figures[target.getY()][target.getX()].color != color || !occupied) {
 
                 // Establishing Direction for determining path
@@ -44,7 +44,7 @@ public class Queen extends AbstractFigure {
                 // Case 1: Diagonal Movement
                 if (Math.abs(xMove) == Math.abs(yMove)) {
                     // Checking if any obstacles in path
-                    for (int i = 1; i < xMove; i++) {
+                    for (int i = 1; i < Math.abs(xMove); i++) {
                         AbstractFigure path 
                                 = figures[position.getY() + (i * yDirection)][position.getX()
                                     + (i * xDirection)];

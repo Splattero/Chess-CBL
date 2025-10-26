@@ -20,7 +20,6 @@ public class Controller {
     private Player colorOfPlayer;
     private Client client = null;
     private boolean isHost;
-    private boolean gameOver = false;
 
     public Position startPos;
 
@@ -78,9 +77,8 @@ public class Controller {
      * @param y y coordinate of the clicked button.
      */
     public void onSquareClicked(int x, int y) {
-        if ((this.colorOfPlayer == null
-            || String.valueOf(this.colorOfPlayer.color).equals(String.valueOf(playerInTurn.color)))
-            && !gameOver) {
+        if (this.colorOfPlayer == null
+            || String.valueOf(this.colorOfPlayer.color).equals(String.valueOf(playerInTurn.color))) {
             Position clickedPos = new Position(x, y);
             AbstractFigure piece = figures.getPiece(clickedPos);
 
@@ -116,7 +114,6 @@ public class Controller {
                             = King.find(figures.getBoard(), AbstractFigure.Color.WHITE);
                         if (whiteKingPos == null) {
                             new GameOver("Game over: Black Wins");
-                            gameOver = true;
                             boardButtons.getFrame();
                             
                         } else {
@@ -124,7 +121,6 @@ public class Controller {
                                 = (King)figures.getBoard()[whiteKingPos.getY()][whiteKingPos.getX()];
                             if (whiteKing.checkmate(figures.getBoard(), 0)) {
                                 new GameOver("CHECKMATE WHITE");
-                                gameOver = true;
                                 boardButtons.getFrame();
                             }
                         }
@@ -134,7 +130,6 @@ public class Controller {
                             = King.find(figures.getBoard(), AbstractFigure.Color.BLACK);
                         if (blackKingPos == null) {
                             new GameOver("Game over: White Wins");
-                            gameOver = true;
                             boardButtons.getFrame();
                         }
                         else {
@@ -142,7 +137,6 @@ public class Controller {
                                 = (King)figures.getBoard()[blackKingPos.getY()][blackKingPos.getX()];
                             if (blackKing.checkmate(figures.getBoard(), 0)) {
                                 new GameOver("CHECKMATE BLACK");
-                                gameOver = true;
                                 boardButtons.getFrame();
                             }
                         }
